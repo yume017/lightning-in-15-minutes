@@ -1,0 +1,59 @@
+[project]
+name = "lightning-in-15-minutes"
+version = "0.1.0"
+description = "PyTorch Lightning チュートリアルのオートエンコーダを講義の内容で書き直したプロジェクト"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "lightning>=2.4",
+    "numpy>=1.26",
+    "tensorboard>=2.16",
+    "torch>=2.5",
+    "torchvision>=0.20",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.4,<0.12.0"]
+build-backend = "uv_build"
+
+# PyTorch は専用の index からインストールする (第3回講義資料, uv公式: Using uv with PyTorch)
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# Ruff の設定 (第6回講義資料と同じ)
+[tool.ruff]
+line-length = 110 # 1行あたりの最大文字数を指定
+target-version = "py312" # 対象のPythonバージョンを指定
+
+[tool.ruff.lint]
+select = [
+    "E", # pycodestyle errors (PEP 8のコーディング規約をチェック)
+    "W", # pycodestyle warnings (PEP 8のコーディング規約をチェック)
+    "F", # pyflakes (文法のエラーをチェック)
+    "I", # isort (importの順序をチェック)
+    "N", # pep8-naming (命名規則をチェック)
+    "B", # flake8-bugbear (プログラム内のバグや設計上の問題を検出)
+    "UP", # pyupgrade (Pythonの古い構文を新しい構文に自動で変換)
+    "SIM", # flake8-simplify (冗長なコードを簡略化)
+]
+ignore = ["F722"]
+unfixable = [
+    "F401", # unused import
+    "F841", # unused variable
+]
+
+[tool.ruff.format]
+quote-style = "double" # 文字列を"..."で統一
+docstring-code-format = true # docstring内コードも整形
